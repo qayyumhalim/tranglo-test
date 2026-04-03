@@ -1,0 +1,99 @@
+<div class="dashboard-container">
+
+  <!-- Toast notifications -->
+  <p-toast position="bottom-right" key="offline"></p-toast>
+  <p-toast position="bottom-right"></p-toast>
+
+  <!-- OFFLINE BANNER -->
+  @if (!(isOnline$ | async)) {
+  <div class="offline-banner" role="alert">
+    <i class="pi pi-wifi"></i>
+    <div>
+      <strong>You are offline</strong>
+      <span>Showing cached data &mdash; {{ getCacheAge() }}</span>
+    </div>
+  </div>
+  }
+
+  <!-- HEADER -->
+  <header class="dash-header">
+    <div class="dash-header-inner">
+      <h1 class="dash-title">
+        <i class="pi pi-chart-line"></i>
+        Currency Dashboard
+      </h1>
+      <div class="dash-header-actions">
+        @if (isOnline$ | async) {
+        <span class="conn-badge conn-badge--online"><i class="pi pi-wifi"></i> Live</span>
+        } @else {
+        <span class="conn-badge conn-badge--offline"><i class="pi pi-wifi"></i> Offline</span>
+        }
+        <span class="theme-label">Dark Mode</span>
+        <p-toggleButton [(ngModel)]="isDarkMode" [onIcon]="'pi pi-moon'" [offIcon]="'pi pi-sun'"
+          (onChange)="toggleTheme()" styleClass="p-button-rounded p-button-sm">
+        </p-toggleButton>
+      </div>
+    </div>
+    <div class="dash-header-sub">
+      <i class="pi pi-clock"></i>
+      @if (lastUpdated$ | async; as ts) {
+      Last updated: {{ ts | date:'HH:mm:ss' }}
+      @if (!(isOnline$ | async)) {
+      <span style="opacity:.7"> &nbsp;&mdash;&nbsp; cached {{ getCacheAge() }}</span>
+      }
+      } @else {
+      Fetching latest rates...
+      }
+    </div>
+  </header>
+
+  <!-- 3-COLUMN GRID -->
+  <div class="three-col-grid">
+
+    <!-- CARD 1: Quick Converter -->
+    <div class="card converter-card">
+      <div class="card-header-row">
+        <h2 class="card-title" style="color:white;">
+          <i class="pi pi-calculator"></i>
+          Quick Converter
+        </h2>
+        @if (!(isOnline$ | async)) {
+        <span class="cached-chip">Cached</span>
+        }
+      </div>
+      <app-converter></app-converter>
+    </div>
+
+    <!-- CARD 2: Live Exchange Rates -->
+    <div class="card">
+      <div class="card-header-row">
+        <h2 class="card-title">
+          <i class="pi pi-table"></i>
+          Live Exchange Rates
+        </h2>
+        @if (isOnline$ | async) {
+        <span class="live-badge">LIVE</span>
+        } @else {
+        <span class="live-badge live-badge--cached">CACHED</span>
+        }
+      </div>
+      <app-rates-table></app-rates-table>
+    </div>
+
+    <!-- CARD 3: Historical Trends -->
+    <div class="card">
+      <h2 class="card-title" style="margin-bottom:.75rem">
+        <i class="pi pi-chart-line"></i>
+        Historical Trends
+      </h2>
+      <app-historical-trends></app-historical-trends>
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="dash-footer">
+    &copy; 2026 Tranglo Currency Dashboard &mdash; All rights reserved.
+  </footer>
+
+</div>

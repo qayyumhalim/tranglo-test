@@ -1,0 +1,36 @@
+:host {
+    display: block;
+    min-height: 100vh;
+    background-color: var(--bg);
+}
+
+/* Swap button styling within converter card */
+::ng-deep .converter-card .p-button.p-button-outlined {
+    border-color: rgba(255, 255, 255, 0.35) !important;
+    color: white !important;
+}
+
+::ng-deep .converter-card .p-button.p-button-outlined:hover {
+    background: rgba(255, 255, 255, 0.15) !important;
+}
+
+/* PrimNG select inside converter card */
+::ng-deep .converter-card .p-select .p-select-label,
+::ng-deep .converter-card .p-select .p-select-dropdown {
+    color: white !important;
+}
+
+::ng-deep .converter-card .p-select {
+    background: rgba(255, 255, 255, 0.12) !important;
+    border-color: rgba(255, 255, 255, 0.2) !important;
+}
+
+::ng-deep .converter-card .p-inputnumber .p-inputtext {
+    background: rgba(255, 255, 255, 0.12) !important;
+    border-color: rgba(255, 255, 255, 0.2) !important;
+    color: white !important;
+}
+
+::ng-deep .converter-card .p-inputnumber .p-inputtext::placeholder {
+    color: rgba(255, 255, 255, 0.5) !important;
+}

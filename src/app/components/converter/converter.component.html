@@ -1,0 +1,79 @@
+<div class="converter-form">
+
+  <!-- Amount -->
+  <div class="converter-field">
+    <span class="converter-label">Amount</span>
+    <p-inputNumber [(ngModel)]="amount" [min]="0" mode="decimal" [minFractionDigits]="2" styleClass="w-full"
+      (onInput)="convert()">
+    </p-inputNumber>
+  </div>
+
+  <!-- Selection Row (From, Swap, To) -->
+  <div class="converter-row">
+    <!-- From -->
+    <div class="converter-field">
+      <span class="converter-label">From</span>
+      <p-select [options]="currencies" [(ngModel)]="fromCurrency" optionLabel="code" optionValue="code" [filter]="true"
+        filterBy="code,name" [showClear]="false" placeholder="Select" styleClass="w-full"
+        (onChange)="convert()"><ng-template let-cur pTemplate="selectedItem">
+          <div class="converter-selected">
+            <span class="converter-selected-code">{{ cur.code }}</span>
+            <span class="converter-selected-name">{{ cur.name }}</span>
+          </div>
+        </ng-template>
+        <!-- Dropdown item display -->
+        <ng-template let-cur pTemplate="item">
+          <div class="currency-option">
+            <span class="currency-option-code">{{ cur.code }}</span>
+            <span class="currency-option-name">{{ cur.name }}</span>
+          </div>
+        </ng-template>
+      </p-select>
+    </div>
+
+    <!-- Swap Button -->
+    <div class="swap-btn-wrap">
+      <p-button icon="pi pi-arrow-right-arrow-left" [rounded]="true" severity="secondary" [outlined]="true"
+        pTooltip="Swap currencies" (onClick)="swapCurrencies()">
+      </p-button>
+    </div>
+
+    <!-- To -->
+    <div class="converter-field">
+      <span class="converter-label">To</span>
+      <p-select [options]="currencies" [(ngModel)]="toCurrency" optionLabel="code" optionValue="code" [filter]="true"
+        filterBy="code,name" [showClear]="false" placeholder="Select" styleClass="w-full"
+        (onChange)="convert()"><ng-template let-cur pTemplate="selectedItem">
+          <div class="converter-selected">
+            <span class="converter-selected-code">{{ cur.code }}</span>
+            <span class="converter-selected-name">{{ cur.name }}</span>
+          </div>
+        </ng-template>
+        <!-- Dropdown item display -->
+        <ng-template let-cur pTemplate="item">
+          <div class="currency-option">
+            <span class="currency-option-code">{{ cur.code }}</span>
+            <span class="currency-option-name">{{ cur.name }}</span>
+          </div>
+        </ng-template>
+      </p-select>
+    </div>
+  </div>
+
+  <!-- Result -->
+  <div class="converter-result">
+    <div class="converter-result-label">Result</div>
+    @if (result !== null) {
+    <div>
+      <span class="converter-result-amount">{{ result | number:'1.2-4' }}</span>
+      <span class="converter-result-currency">{{ toCurrency }}</span>
+    </div>
+    <div class="converter-result-rate">
+      1 {{ fromCurrency }} = {{ result / amount | number:'1.4-6' }} {{ toCurrency }}
+    </div>
+    } @else {
+    <div class="converter-result-empty">Select currencies to convert</div>
+    }
+  </div>
+
+</div>

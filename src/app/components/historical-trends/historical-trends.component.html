@@ -1,0 +1,40 @@
+<div class="trends-controls">
+
+  <div class="trends-controls-field" style="flex: 1;">
+    <span class="trends-control-label">Select Currencies (max 3)</span>
+    <p-multiSelect
+      [options]="currencies"
+      [(ngModel)]="selectedCurrencies"
+      optionLabel="label"
+      optionValue="value"
+      placeholder="Choose currencies..."
+      [maxSelectedLabels]="3"
+      [selectionLimit]="3"
+      styleClass="w-full"
+      (onChange)="updateChart()">
+    </p-multiSelect>
+  </div>
+
+  <div class="trends-controls-field" style="flex: 0 0 auto;">
+    <span class="trends-control-label">Time Range</span>
+    <p-selectButton
+      [options]="aggregationOptions"
+      [(ngModel)]="aggregation"
+      optionLabel="label"
+      optionValue="value"
+      (onChange)="updateChart()">
+    </p-selectButton>
+  </div>
+
+</div>
+
+@if (chartData) {
+  <div style="border-radius: 10px; overflow: hidden;">
+    <p-chart type="line" [data]="chartData" [options]="chartOptions" height="320px"></p-chart>
+  </div>
+} @else {
+  <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; padding: 3rem 1rem; color: var(--text-muted);">
+    <i class="pi pi-chart-line" style="font-size: 2.5rem; margin-bottom: 0.75rem; opacity: .4;"></i>
+    <p style="margin: 0; font-size: 0.9rem;">Loading chart data...</p>
+  </div>
+}

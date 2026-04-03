@@ -1,0 +1,70 @@
+<!-- Search box -->
+<div class="search-wrap">
+  <i class="pi pi-search"></i>
+  <input pInputText type="text" (input)="dt.filterGlobal($any($event.target).value, 'contains')"
+    placeholder="Search currency..."
+    style="width:100%; padding: 0.625rem 0.75rem 0.625rem 2.25rem; border-radius: var(--radius-sm, 8px); border: 1px solid var(--border, #e2e8f0); background: var(--bg, #f1f5f9); color: var(--text, #1e293b); font-size: 0.875rem; outline: none;" />
+</div>
+
+<p-table #dt [value]="(rates$ | async) || []" [paginator]="true" [rows]="10" [globalFilterFields]="['code']"
+  styleClass="p-datatable-sm" [rowHover]="true" [rowsPerPageOptions]="[5, 10, 20]" [rows]="5">
+
+  <ng-template pTemplate="header">
+    <tr>
+      <th pSortableColumn="code" style="width: 30%;">
+        Currency <p-sortIcon field="code"></p-sortIcon>
+      </th>
+      <th pSortableColumn="rate" style="width: 30%;">
+        Rate <p-sortIcon field="rate"></p-sortIcon>
+      </th>
+      <th style="width: 15%;">Base</th>
+      <th pSortableColumn="change" style="width: 25%;">
+        24h Change <p-sortIcon field="change"></p-sortIcon>
+      </th>
+    </tr>
+  </ng-template>
+
+  <ng-template pTemplate="body" let-rate>
+    <tr>
+      <td>
+        <span class="p-column-title">Currency</span>
+        <span style="display:flex; align-items:center; gap: 0.375rem; font-weight: 600;">
+          <i class="pi pi-tag" style="color: var(--primary-light, #3b82f6); font-size: 0.8rem;"></i>
+          {{ rate.code }}
+        </span>
+      </td>
+      <td>
+        <span class="p-column-title">Rate</span>
+        <span style="font-family: monospace; font-weight: 700; color: var(--primary, #2563eb); font-size: 0.95rem;">
+          {{ rate.rate | number:'1.4-4' }}
+        </span>
+      </td>
+      <td>
+        <span class="p-column-title">Base</span>
+        <span
+          style="font-size: 0.75rem; color: var(--text-muted, #64748b); font-weight: 600; text-transform: uppercase;">
+          {{ rate.base }}
+        </span>
+      </td>
+      <td>
+        <span class="p-column-title">24h Change</span>
+        <span style="display:flex; align-items:center; gap: 0.375rem;">
+          <p-tag [value]="(rate.change * 100 | number:'1.2-2') + '%'" [severity]="getSeverity(rate.change)">
+          </p-tag>
+          <i [class]="rate.change >= 0 ? 'pi pi-arrow-up' : 'pi pi-arrow-down'"
+            [style.color]="rate.change >= 0 ? '#16a34a' : '#dc2626'" style="font-size: 0.75rem;">
+          </i>
+        </span>
+      </td>
+    </tr>
+  </ng-template>
+
+  <ng-template pTemplate="emptymessage">
+    <tr>
+      <td colspan="4" style="text-align:center; padding: 3rem; color: var(--text-muted, #64748b);">
+        <i class="pi pi-inbox" style="font-size: 2rem; margin-bottom: 0.5rem; display: block; opacity: .4;"></i>
+        No currencies found.
+      </td>
+    </tr>
+  </ng-template>
+</p-table>
